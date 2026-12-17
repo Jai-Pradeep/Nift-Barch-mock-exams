@@ -94,6 +94,44 @@ export const PRESET_CONFIGS = [
     ],
   },
   {
+    id: 'jee-barch-2022-2024',
+    family: 'JEE_BARCH',
+    name: 'JEE Main 2022–2024 · B.Arch (Paper 2A, previous-year pattern)',
+    year: 2024,
+    builtIn: true,
+    source: 'NTA JEE (Main) 2022, 2023 and 2024 Information Bulletins: Paper 2A scheme of examination',
+    notes: 'Pattern used for the 2022, 2023 and 2024 papers. Part I Mathematics: 20 MCQs (Section A) + 10 numerical-value questions (Section B), of which any 5 are attempted. Part II Aptitude: 50 MCQs. +4 correct, −1 incorrect; 0 for unanswered. Here only the first 5 numerical questions you answer are scored, so the maximum for Parts I & II is 300. Drawing (Part III) is pen & paper and is not scored here.',
+    numericalTolerance: 0,
+    msqScoring: 'all_or_nothing',
+    dynamicSections: false,
+    blocks: [
+      {
+        name: 'Paper 2A – Parts I & II (CBT)',
+        durationMin: 180,
+        expectedQuestions: 80,
+        sections: [
+          {
+            name: 'Mathematics', aliases: ['maths', 'math', 'part i', 'part 1', 'mathematics part i'],
+            allowedTypes: ['MCQ', 'NUMERICAL'], marks: 4, negative: 1,
+            expectedQuestions: 30, expectedByType: { MCQ: 20, NUMERICAL: 10 },
+            attemptLimit: { NUMERICAL: 5 },
+          },
+          {
+            name: 'Aptitude Test', aliases: ['aptitude', 'part ii', 'part 2', 'general aptitude'],
+            allowedTypes: ['MCQ'], marks: 4, negative: 1,
+            expectedQuestions: 50, expectedByType: { MCQ: 50 },
+          },
+        ],
+      },
+    ],
+    offline: [
+      {
+        name: 'Drawing Test (Part III)', durationMin: 60, questions: 2, maxMarks: 100, schedule: 'within',
+        note: 'Pen & paper on an A4 drawing sheet, inside the same 3-hour window as Parts I & II. The 60 minutes is a practice budget; change it on the Exam patterns page.',
+      },
+    ],
+  },
+  {
     id: 'nift-bdes-2027',
     family: 'NIFT',
     name: 'NIFTEE 2027 · B.Des (GAT + CAT)',
@@ -267,6 +305,8 @@ export function validateConfigShape(c) {
         p.push(`blocks[${i}].sections[${j}].allowedTypes must list types from ${QUESTION_TYPES.join(', ')}`);
       if (typeof s.marks !== 'number') p.push(`blocks[${i}].sections[${j}].marks must be a number`);
       if (typeof s.negative !== 'number') p.push(`blocks[${i}].sections[${j}].negative must be a number`);
+      if (s.attemptLimit != null && (typeof s.attemptLimit !== 'object' || Object.values(s.attemptLimit).some((n) => !(Number.isInteger(n) && n > 0))))
+        p.push(`blocks[${i}].sections[${j}].attemptLimit must map question types to positive whole numbers, e.g. {"NUMERICAL": 5}`);
     });
   });
   if (c.dynamicSections && !c.defaultSection) p.push('"defaultSection" is required when dynamicSections is true');

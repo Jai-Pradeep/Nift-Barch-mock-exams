@@ -12,6 +12,7 @@ import { startNewAttempt } from './Library';
 
 const STATUS_TEXT = {
   correct: 'Correct', incorrect: 'Incorrect', unanswered: 'Not answered', manual: 'Manual evaluation', bonus: 'Bonus (dropped question)',
+  not_considered: 'Not considered (over the attempt limit)',
 };
 
 function yourAnswerText(q, ans) {
@@ -144,7 +145,7 @@ export default function Results({ attemptId }) {
 
       <h2>Question-wise review</h2>
       <div className="filters">
-        {['all', 'correct', 'incorrect', 'unanswered', 'manual'].map((f) => (
+        {['all', 'correct', 'incorrect', 'unanswered', 'manual', 'not_considered'].filter((f) => f !== 'not_considered' || Object.values(r.perQuestion).some((p) => p.status === f)).map((f) => (
           <button key={f} className={`btn small-btn ${filter === f ? 'primary' : ''}`} onClick={() => setFilter(f)}>
             {f === 'all' ? `All (${test.questions.length})` : `${STATUS_TEXT[f]} (${Object.values(r.perQuestion).filter((p) => p.status === f).length})`}
           </button>

@@ -4,7 +4,7 @@
 
 export const hasAnswer = (ans) => ans !== null && ans !== undefined && String(ans).trim() !== '';
 
-/** 'correct' | 'incorrect' | 'unanswered' | 'manual' | 'bonus' */
+/** 'correct' | 'incorrect' | 'unanswered' | 'manual' | 'bonus' (scoreAttempt may also give 'not_considered') */
 export function evaluate(q, ans, tolerance = 0) {
   if (q.bonus) return 'bonus';
   if (!hasAnswer(ans)) return 'unanswered';
@@ -32,11 +32,30 @@ export function scoreAttempt(test, attempt) {
   const manual = attempt.manualMarks || {};
   const perQuestion = {};
   const sectionMap = new Map();
+  // A section may set attemptLimit, e.g. { NUMERICAL: 5 } for "attempt any 5 of 10": only the first N
+  // answered questions of that type (in paper order) are evaluated, and only N count towards the maximum.
+  const limitFor = (q) => {
+    const sec = test.config.blocks?.[q.blockIndex]?.sections?.find((x) => x.name === q.section);
+    return sec?.attemptLimit?.[q.type] ?? null;
+  };
+  const usedAttempts = {};
+  const seenOfType = {};
   const totals = { score: 0, maxScore: 0, correct: 0, incorrect: 0, unanswered: 0, manualPending: 0, manualScored: 0, bonus: 0, attempted: 0 };
 
   for (const q of test.questions) {
     const ans = attempt.responses?.[q.id]?.answer ?? null;
-    const status = evaluate(q, ans, tol);
+    let status = evaluate(q, ans, tol);
+    const limit = limitFor(q);
+    const limKey = `${q.blockIndex}::${q.section}::${q.type}`;
+    let countsToMax = true;
+    if (limit != null) {
+      seenOfType[limKey] = (seenOfType[limKey] || 0) + 1;
+      countsToMax = seenOfType[limKey] <= limit;
+      if (status === 'correct' || status === 'incorrect') {
+        usedAttempts[limKey] = (usedAttempts[limKey] || 0) + 1;
+        if (usedAttempts[limKey] > limit) status = 'not_considered';
+      }
+    }
     let awarded = 0;
     if (status === 'correct' || status === 'bonus') awarded = q.marks;
     else if (status === 'incorrect') awarded = -q.negative;
@@ -50,7 +69,7 @@ export function scoreAttempt(test, attempt) {
     const s = sectionMap.get(key);
 
     for (const t of [totals, s]) {
-      t.maxScore += q.marks;
+      if (countsToMax) t.maxScore += q.marks;
       if (awarded != null) t.score += awarded;
       if (status === 'correct') t.correct++;
       else if (status === 'incorrect') t.incorrect++;

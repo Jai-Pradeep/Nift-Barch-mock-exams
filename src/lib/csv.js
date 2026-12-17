@@ -8,7 +8,7 @@ export const CSV_COLUMNS = [
   'correct_answer', 'marks', 'negative_marks', 'explanation', 'duration_seconds',
 ];
 // Accepted in addition to the columns above.
-export const OPTIONAL_EXTRA_COLUMNS = ['image_url', 'option_e', 'year', 'source', 'needs_verification'];
+export const OPTIONAL_EXTRA_COLUMNS = ['image_url', 'option_e', 'year', 'source', 'source_url', 'needs_verification'];
 const REQUIRED_COLUMNS = ['question_id', 'section', 'question_type', 'question_text', 'correct_answer'];
 const BONUS_KEYS = ['BONUS', 'DROPPED', 'ALL'];
 

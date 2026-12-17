@@ -21,7 +21,7 @@ describe('complete workflow', () => {
   it('rejects an invalid CSV with clear errors', async () => {
     window.location.hash = '#/create';
     render(<App />);
-    await screen.findByRole('option', { name: /B\.Arch/ });
+    await screen.findByRole('option', { name: /2026 · B\.Arch/ });
     fireEvent.change(screen.getByLabelText('Exam format'), { target: { value: 'jee-barch-2026' } });
     await uploadCsv('question_id,section,question_type,question_text,correct_answer\nX1,Drawing,MCQ,Draw a house,A\n', 'bad.csv');
     expect(await screen.findByText(/Unknown section "Drawing"/)).toBeTruthy();
@@ -31,7 +31,7 @@ describe('complete workflow', () => {
   it('creates, takes, resumes, submits and scores a JEE B.Arch test', async () => {
     window.location.hash = '#/create';
     render(<App />);
-    await screen.findByRole('option', { name: /B\.Arch/ });
+    await screen.findByRole('option', { name: /2026 · B\.Arch/ });
     fireEvent.change(screen.getByLabelText('Exam format'), { target: { value: 'jee-barch-2026' } });
     await uploadCsv(tpl('jee_barch_2026_sample.csv'), 'jee_sample.csv');
     const saveBtn = await screen.findByRole('button', { name: 'Save test' });
