@@ -1,0 +1,11 @@
+question_id,section,question_type,question_text,option_a,option_b,option_c,option_d,correct_answer,marks,negative_marks,explanation,duration_seconds,image_url
+M1,Mathematics,MCQ,"If f(x) = x^2 - 4x + 3, the minimum value of f(x) is",-1,0,1,3,A,4,1,"f(x) = (x - 2)^2 - 1, so the minimum is -1 at x = 2.",,
+M2,Mathematics,MCQ,The number of distinct arrangements of the letters of the word LEVEL is,30,60,120,20,A,4,1,"5! / (2! x 2!) = 30.",,
+M3,Mathematics,MCQ,"If A is a 3x3 matrix with det(A) = 4, then det(2A) equals",8,16,32,64,C,4,1,"det(kA) = k^n det(A) = 2^3 x 4 = 32.",,
+M4,Mathematics,MCQ,The value of lim (x -> 0) sin(3x) / x is,0,1,3,1/3,C,4,1,"sin(3x)/x = 3 x sin(3x)/(3x), which tends to 3.",,
+M5,Mathematics,NUMERICAL,The sum of the first 20 natural numbers is,,,,,210,4,1,"n(n + 1)/2 = 20 x 21 / 2 = 210.",,
+M6,Mathematics,NUMERICAL,"If log2(x) = 5, find x.",,,,,32,4,1,x = 2^5 = 32.,,
+A1,Aptitude Test,MCQ,Which of the following was designed by Le Corbusier?,"Lotus Temple, Delhi","Capitol Complex, Chandigarh","India Habitat Centre, Delhi","IIM Ahmedabad",B,4,1,"The Capitol Complex is by Le Corbusier; IIM Ahmedabad is by Louis Kahn.",,
+A2,Aptitude Test,IMAGE,"The figure shows a cube. What is the largest number of faces of a cube that can be seen from a single viewpoint?",1,2,3,4,C,4,1,At most three faces of a cube are visible at once.,,/images/sample-cube.svg
+A3,Aptitude Test,MCQ,Which colour is complementary to blue on the traditional RYB colour wheel?,Green,Orange,Violet,Red,B,4,1,"On the RYB wheel, blue is opposite orange.",,
+A4,Aptitude Test,MCQ,"An object has a circle as its top view and a triangle as its front view. The object is most likely a",Cylinder,Sphere,Cone,Cube,C,4,1,"A cone: circular plan, triangular elevation.",,

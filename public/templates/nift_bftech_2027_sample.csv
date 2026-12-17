@@ -1,0 +1,8 @@
+question_id,section,question_type,question_text,option_a,option_b,option_c,option_d,correct_answer,marks,negative_marks,explanation,duration_seconds,image_url
+F1,Quantitative Ability,MCQ,What is 25% of 480?,96,120,140,160,B,1,0.25,480 / 4 = 120.,,
+F2,Quantitative Ability,MCQ,"A train covers 180 km in 3 hours. Its speed in km/h is",50,60,70,90,B,1,0.25,180 / 3 = 60.,,
+F3,Communication Ability & English Comprehension,MCQ,Choose the antonym of RIGID.,Stiff,Flexible,Solid,Firm,B,1,0.25,,,
+F4,Analytical & Logical Ability,MCQ,"All roses are flowers. Some flowers fade quickly. Which conclusion must be true?",All roses fade quickly,Some roses fade quickly,No rose fades quickly,None of the above must be true,D,1,0.25,The premises do not tell us whether any rose fades quickly.,,
+F5,General Knowledge & Current Affairs,MCQ,Which fibre is obtained from the cocoon of an insect?,Cotton,Jute,Silk,Linen,C,1,0.25,,,
+F6,GAT Section B,MCQ,"(Sample Section B item) A fabric store sells 40 m of cloth on Monday and 25% more on Tuesday. How many metres were sold on Tuesday?",45,50,55,60,B,1,0.25,40 x 1.25 = 50.,,
+F7,GAT Section B,MCQ,"(Sample Section B item) Which of these is a synthetic fibre?",Wool,Polyester,Cotton,Silk,B,1,0.25,,,

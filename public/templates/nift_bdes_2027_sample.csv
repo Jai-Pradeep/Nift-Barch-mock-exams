@@ -1,0 +1,9 @@
+question_id,section,question_type,question_text,option_a,option_b,option_c,option_d,correct_answer,marks,negative_marks,explanation,duration_seconds,image_url
+N1,Communication Ability & English Comprehension,MCQ,Choose the word closest in meaning to ABUNDANT.,Scarce,Plentiful,Fragile,Hidden,B,1,0.25,"Abundant means existing in large quantities, i.e. plentiful.",,
+N2,Communication Ability & English Comprehension,MCQ,Choose the correctly spelt word.,Accomodate,Acommodate,Accommodate,Acomodate,C,1,0.25,,,
+N3,Quantitative Ability,MCQ,A shirt marked Rs 800 is sold at a 15% discount. What is the selling price?,Rs 640,Rs 680,Rs 700,Rs 720,B,1,0.25,800 x 0.85 = 680.,,
+N4,Quantitative Ability,MCQ,"If 6 workers finish a job in 10 days, how many days will 15 workers take?",3,4,5,6,B,1,0.25,"6 x 10 = 60 worker-days; 60 / 15 = 4.",,
+N5,Analytical & Logical Ability,MCQ,"Find the next term: 2, 6, 12, 20, 30, ?",40,42,44,36,B,1,0.25,"Differences are 4, 6, 8, 10, 12, so 30 + 12 = 42.",,
+N6,Analytical & Logical Ability,MCQ,"If CAT is coded as DBU, how is DOG coded?",EPH,EPI,FPH,DPH,A,1,0.25,Each letter moves one place forward.,,
+N7,General Knowledge & Current Affairs,MCQ,Khadi is most closely associated with the swadeshi movement led by,Jawaharlal Nehru,Mahatma Gandhi,B. R. Ambedkar,Subhas Chandra Bose,B,1,0.25,,,
+N8,General Knowledge & Current Affairs,MCQ,Which region of India is best known for Pashmina shawls?,Rajasthan,Kashmir,Gujarat,Assam,B,1,0.25,,,
